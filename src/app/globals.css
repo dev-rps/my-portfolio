@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --border: #1a1a1a;
+  --body-bg: #FAF6F0; /* Soft Linen Cream */
+  
+  /* Redesigned Curents */
+  --accent: #FF5A36; /* Premium Terracotta */
+  --accent-yellow: #FFC83B; /* Vintage Gold Yellow */
+  --accent-blue: #3E7CB1; /* Classic Slate Blue */
+  --accent-green: #5F8575; /* Retro Sage Green */
+}
+
+.dark {
+  --background: #12131a;
+  --foreground: #f4f4f0;
+  --border: #f4f4f0;
+  --body-bg: #0c0d12;
+  
+  --accent: #FFDE4D; /* Retro Yellow */
+  --accent-yellow: #FFDE4D;
+  --accent-blue: #4a90e2;
+  --accent-green: #00FF66;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-green: var(--accent-green);
+  --color-brutal-border: var(--border);
+  --font-mono: var(--font-mono), monospace;
+}
+
+body {
+  background-color: var(--body-bg);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Premium Desktop Dot Matrix Grid */
+.desktop-grid {
+  background-image: radial-gradient(rgba(26, 26, 26, 0.15) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  background-color: var(--body-bg);
+}
+
+.dark .desktop-grid {
+  background-image: radial-gradient(rgba(244, 244, 240, 0.1) 1.5px, transparent 1.5px);
+}
+
+/* Classic Mac OS Titlebar Stripes */
+.titlebar-stripes {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--border) 2px,
+    var(--border) 4px
+  );
+  height: 12px;
+  opacity: 0.8;
+}
+
+/* Brutalist Shadows */
+.brutal-shadow {
+  box-shadow: 4px 4px 0px 0px var(--border);
+}
+
+.brutal-shadow-lg {
+  box-shadow: 6px 6px 0px 0px var(--border);
+}
+
+.brutal-shadow-sm {
+  box-shadow: 2px 2px 0px 0px var(--border);
+}
+
+.brutal-shadow-accent {
+  box-shadow: 4px 4px 0px 0px var(--accent);
+}
+
+/* Tactile Active Hover Effects */
+.brutal-btn {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--border);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--border);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 12px;
+  background-color: var(--body-bg);
+  border-left: 3px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--foreground);
+  border: 3px solid var(--body-bg);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+  border: 3px solid var(--body-bg);
+}
